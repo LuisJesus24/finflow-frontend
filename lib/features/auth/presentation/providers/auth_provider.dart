@@ -63,6 +63,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await SecureStorage.deleteToken();
     state = const AuthState();
   }
+
+  void setToken(String token) {
+  state = state.copyWith(token: token);
+}
 }
 
 final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {

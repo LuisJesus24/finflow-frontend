@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'config/theme/app_theme.dart';
-import 'features/auth/presentation/screens/login_screen.dart';
+import 'config/router/app_router.dart';
 
 void main() {
   runApp(
@@ -11,18 +11,20 @@ void main() {
   );
 }
 
-class FinFlowApp extends StatelessWidget {
+class FinFlowApp extends ConsumerWidget {
   const FinFlowApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+
+    return MaterialApp.router(
       title: 'FinFlow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.dark,
-      home: const LoginScreen(),
+      routerConfig: router,
     );
   }
 }

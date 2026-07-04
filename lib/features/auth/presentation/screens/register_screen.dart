@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../providers/auth_provider.dart';
@@ -26,7 +27,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _handleRegister() async {
-    await ref.read(authProvider.notifier).register(
+    await ref
+        .read(authProvider.notifier)
+        .register(
           _nameController.text.trim(),
           _emailController.text.trim(),
           _passwordController.text,
@@ -38,10 +41,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final authState = ref.watch(authProvider);
 
     ref.listen(authProvider, (previous, next) {
-      if (next.token != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Cuenta creada exitosamente')),
-        );
+      if (next.token != null && previous?.token == null) {
+        context.go('/home');
       }
     });
 
@@ -60,14 +61,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.darkSurface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.darkBorder, width: 0.5),
+                      border: Border.all(
+                        color: AppColors.darkBorder,
+                        width: 0.5,
+                      ),
                     ),
                     child: const Icon(Icons.bar_chart, color: AppColors.accent),
                   ),
                   const SizedBox(height: 16),
                   Text('Crear cuenta', style: AppTextStyles.title(context)),
                   const SizedBox(height: 4),
-                  Text('Tu dinero, en orden', style: AppTextStyles.caption(context)),
+                  Text(
+                    'Tu dinero, en orden',
+                    style: AppTextStyles.caption(context),
+                  ),
                   const SizedBox(height: 40),
                   TextField(
                     controller: _nameController,
@@ -94,11 +101,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       labelText: 'Contraseña',
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                           color: AppColors.darkTextSecondary,
                           size: 20,
                         ),
-                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                        onPressed: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
                       ),
                     ),
                   ),
@@ -130,12 +141,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('¿Ya tienes cuenta? ', style: AppTextStyles.caption(context)),
+                      Text(
+                        '¿Ya tienes cuenta? ',
+                        style: AppTextStyles.caption(context),
+                      ),
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: const Text(
                           'Inicia sesión',
-                          style: TextStyle(color: AppColors.accent, fontSize: 12),
+                          style: TextStyle(
+                            color: AppColors.accent,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                     ],
