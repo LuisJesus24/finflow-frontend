@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import '../../infrastructure/repositories/auth_repository_impl.dart';
 import '../../domain/repositories/auth_repository.dart';
+import '../../../../config/storage/secure_storage.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepositoryImpl();
@@ -40,6 +41,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isLoading: true, error: null);
     try {
       final token = await _repository.login(email, password);
+      await SecureStorage.saveToken(token);
       state = state.copyWith(isLoading: false, token: token);
     } catch (e) {
       state = state.copyWith(isLoading: false, error: 'Credenciales incorrectas');
@@ -50,10 +52,16 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isLoading: true, error: null);
     try {
       final token = await _repository.register(name, email, password);
+      await SecureStorage.saveToken(token);
       state = state.copyWith(isLoading: false, token: token);
     } catch (e) {
       state = state.copyWith(isLoading: false, error: 'Error al registrarse');
     }
+  }
+
+  Future<void> logout() async {
+    await SecureStorage.deleteToken();
+    state = const AuthState();
   }
 }
 
