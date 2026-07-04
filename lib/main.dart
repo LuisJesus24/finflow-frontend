@@ -1,9 +1,14 @@
-import 'package:finflow_app/config/theme/app_theme.dart';
-import 'package:finflow_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'config/theme/app_theme.dart';
+import 'features/auth/presentation/screens/login_screen.dart';
 
 void main() {
-  runApp(const FinFlowApp());
+  runApp(
+    const ProviderScope(
+      child: FinFlowApp(),
+    ),
+  );
 }
 
 class FinFlowApp extends StatelessWidget {
@@ -17,7 +22,7 @@ class FinFlowApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.dark,
-      home: LoginScreen()
+      home: const LoginScreen(),
     );
   }
 }
