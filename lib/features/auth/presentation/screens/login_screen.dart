@@ -1,3 +1,4 @@
+import 'package:finflow_app/features/auth/presentation/screens/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../config/theme/app_colors.dart';
@@ -24,10 +25,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _handleLogin() async {
-    await ref.read(authProvider.notifier).login(
-          _emailController.text.trim(),
-          _passwordController.text,
-        );
+    await ref
+        .read(authProvider.notifier)
+        .login(_emailController.text.trim(), _passwordController.text);
   }
 
   @override
@@ -36,9 +36,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     ref.listen(authProvider, (previous, next) {
       if (next.token != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login exitoso')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Login exitoso')));
       }
     });
 
@@ -57,14 +57,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.darkSurface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.darkBorder, width: 0.5),
+                      border: Border.all(
+                        color: AppColors.darkBorder,
+                        width: 0.5,
+                      ),
                     ),
                     child: const Icon(Icons.bar_chart, color: AppColors.accent),
                   ),
                   const SizedBox(height: 16),
                   Text('FinFlow', style: AppTextStyles.title(context)),
                   const SizedBox(height: 4),
-                  Text('Tu dinero, en orden', style: AppTextStyles.caption(context)),
+                  Text(
+                    'Tu dinero, en orden',
+                    style: AppTextStyles.caption(context),
+                  ),
                   const SizedBox(height: 40),
                   TextField(
                     controller: _emailController,
@@ -83,11 +89,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       labelText: 'Contraseña',
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                           color: AppColors.darkTextSecondary,
                           size: 20,
                         ),
-                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                        onPressed: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
                       ),
                     ),
                   ),
@@ -119,12 +129,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('¿No tienes cuenta? ', style: AppTextStyles.caption(context)),
+                      Text(
+                        '¿No tienes cuenta? ',
+                        style: AppTextStyles.caption(context),
+                      ),
                       GestureDetector(
-                        onTap: () {},
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RegisterScreen(),
+                          ),
+                        ),
                         child: const Text(
                           'Regístrate',
-                          style: TextStyle(color: AppColors.accent, fontSize: 12),
+                          style: TextStyle(
+                            color: AppColors.accent,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                     ],
